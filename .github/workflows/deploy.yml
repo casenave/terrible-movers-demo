@@ -1,0 +1,52 @@
+name: Deploy Terrible Movers to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fetch verified Godot Web template
+        run: |
+          curl --fail --location --silent --show-error --retry 3 \
+            'https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_export_templates.tpz' \
+            --output "$RUNNER_TEMP/godot-templates.tpz"
+          printf '%s  %s\n' \
+            'f298490b8d44d934be425a5a65a51bf15f422428b229a06a6e11d9ffea248011' \
+            "$RUNNER_TEMP/godot-templates.tpz" | sha256sum --check
+          python3 tools/build_pages.py "$RUNNER_TEMP/godot-templates.tpz"
+          curl --fail --location --silent --show-error --retry 3 \
+            'https://raw.githubusercontent.com/godotengine/godot/4.7.2-stable/LICENSE.txt' \
+            --output site/GODOT-LICENSE.txt
+          curl --fail --location --silent --show-error --retry 3 \
+            'https://raw.githubusercontent.com/godotengine/godot/4.7.2-stable/COPYRIGHT.txt' \
+            --output site/GODOT-COPYRIGHT.txt
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@v4

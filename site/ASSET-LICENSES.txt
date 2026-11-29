@@ -1,0 +1,23 @@
+# License notices — Terrible Movers
+
+Assets listed in `assets/provenance/*.json` were downloaded from the URLs
+recorded there. Licenses of these assets are:
+
+- **Kenney** — `cardboardBoxClosed.glb` — **CC0-1.0** (Creative Commons Zero
+  Universal). No attribution required; support the project via
+  https://kenney.nl/donate
+- **Kenney** — `chair.glb` (Chair) — **CC0-1.0**
+- **Kenney** — `loungeSofa.glb` (Lounge Sofa) — **CC0-1.0**
+- **Kenney** — `table.glb` (Table) — **CC0-1.0**
+- **Kenney** — `televisionModern.glb` (Modern Television) — **CC0-1.0**
+- **Kenney** — `kitchenFridge.glb` (Kitchen Fridge) — **CC0-1.0**
+- **Kenney** — `lampRoundFloor.glb` (Floor Lamp, Round) — **CC0-1.0**
+
+- **Kenney Car Kit** — `delivery-flat.glb` and its `Textures/colormap.png` — **CC0-1.0**
+- **Kenney City Kit (Suburban)** — `building-type-a.glb`, `fence.glb`,
+  `tree-large.glb`, `tree-small.glb` and their `Textures/colormap.png` — **CC0-1.0**
+- **Kenney Nature Kit** — `plant_bushLarge.glb` — **CC0-1.0**
+
+Attribution: any future imported assets must be recorded here (or in the
+asset registry) and keep their license notices alongside the file.
+Generation of textures/sounds (procedural) is also CC0 (see README).
