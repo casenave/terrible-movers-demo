@@ -1,8 +1,6 @@
 name: Deploy Terrible Movers to GitHub Pages
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -14,11 +12,52 @@ concurrency:
 
 jobs:
   build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Checkout private game source
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/checkout@v4
+        with:
+          repository: casenave/game-factory
+          ref: main
+          token: ${{ secrets.GAME_FACTORY_READ_TOKEN }}
+          persist-credentials: false
+          path: game-factory
+      - uses: actions/setup-python@v5
+        if: github.event_name == 'workflow_dispatch'
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@v6
+        if: github.event_name == 'workflow_dispatch'
+        with:
+          enable-cache: false
+      - name: Install Godot and compile fresh Web pack
+        if: github.event_name == 'workflow_dispatch'
+        working-directory: game-factory
+        env:
+          UV_NO_DEV: "true"
+          UV_LOCKED: "true"
+        run: |
+          set -euo pipefail
+          release=https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable
+          editor=Godot_v4.7.2-stable_linux.x86_64
+          mkdir -p tools/bin
+          curl -fsSL --retry 3 "$release/$editor.zip" -o "$RUNNER_TEMP/$editor.zip"
+          curl -fsSL --retry 3 "$release/SHA512-SUMS.txt" -o "$RUNNER_TEMP/godot-sha512.txt"
+          (cd "$RUNNER_TEMP"; awk -v file="$editor.zip" '$2 == file || $2 == "*" file { print; matches++ } END { if (matches != 1) exit 1 }' godot-sha512.txt | sha512sum --check --strict)
+          unzip -oq "$RUNNER_TEMP/$editor.zip" "$editor" -d tools/bin
+          chmod +x "tools/bin/$editor"
+          uv run gamefactory generate-sounds terrible_movers
+          uv run gamefactory import-assets terrible_movers
+          "tools/bin/$editor" --headless --editor --path games/terrible_movers --import
+          "tools/bin/$editor" --headless --path games/terrible_movers --export-pack Web "$RUNNER_TEMP/index.pck"
+          test -s "$RUNNER_TEMP/index.pck"
+          cp "$RUNNER_TEMP/index.pck" ../site/index.pck
       - name: Fetch verified Godot Web template
         run: |
           curl --fail --location --silent --show-error --retry 3 \
