@@ -16,8 +16,14 @@ def main():
     template_path.write_bytes(web_template)
     with ZipFile(template_path) as template:
         html = template.read("godot.html").decode("utf-8")
-        for extension in ("js", "wasm"):
-            (site / f"index.{extension}").write_bytes(template.read(f"godot.{extension}"))
+        # The runtime loads both audio worklets relative to the executable
+        # name, even for the non-threaded template. Missing files must fail
+        # the build rather than publish a silently broken audio backend.
+        for extension in ("js", "wasm", "audio.worklet.js", "audio.position.worklet.js"):
+            payload = template.read(f"godot.{extension}")
+            if not payload:
+                raise RuntimeError(f"Empty Godot template file: godot.{extension}")
+            (site / f"index.{extension}").write_bytes(payload)
 
     config = {
         "args": [],
