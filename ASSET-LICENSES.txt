@@ -1,0 +1,120 @@
+# License notices — Terrible Movers
+
+Assets listed in `assets/provenance/*.json` were downloaded from the URLs
+recorded there. Licenses of these assets are:
+
+- **Kenney** — `cardboardBoxClosed.glb` — **CC0-1.0** (Creative Commons Zero
+  Universal). No attribution required; support the project via
+  https://kenney.nl/donate
+- **Kenney** — `chair.glb` (Chair) — **CC0-1.0**
+- **Kenney** — `loungeSofa.glb` (Lounge Sofa) — **CC0-1.0**
+- **Kenney** — `table.glb` (Table) — **CC0-1.0**
+- **Kenney** — `televisionModern.glb` (Modern Television) — **CC0-1.0**
+- **Kenney** — `kitchenFridge.glb` (Kitchen Fridge) — **CC0-1.0**
+- **Kenney** — `lampRoundFloor.glb` (Floor Lamp, Round) — **CC0-1.0**
+
+- **Kenney Car Kit** — `delivery-flat.glb` and its `Textures/colormap.png` — **CC0-1.0**
+- **Kenney City Kit (Suburban)** — `building-type-a.glb`, `fence.glb`,
+  `tree-large.glb`, `tree-small.glb` and their `Textures/colormap.png` — **CC0-1.0**
+- **Kenney Nature Kit** — `plant_bushLarge.glb` — **CC0-1.0**
+
+Attribution: any future imported assets must be recorded here (or in the
+asset registry) and keep their license notices alongside the file.
+Generation of textures/sounds (procedural) is also CC0 (see README).
+
+## Campaign assets
+
+- **Kenney Furniture Kit** — open bookcase, drawer cabinet and ceramic planter
+  ([source](https://kenney.nl/assets/furniture-kit), CC0-1.0).
+- **Kenney Impact Sounds** — wood, glass and light contact impacts and two
+  footstep recordings ([source](https://kenney.nl/assets/impact-sounds), CC0-1.0).
+- **Dimitrios Savva / Poly Haven** — albedo and OpenGL normal maps from
+  [Wood Floor](https://polyhaven.com/a/wood_floor) (CC0-1.0).
+- **Kevin MacLeod (incompetech.com)** — [Carefree](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400037)
+  and [Sneaky Snitch](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100772).
+  Licensed under [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/).
+  Recordings are used as supplied and played on repeat.
+- **Dimitrios Savva and Rico Cilliers / Poly Haven** — albedo and OpenGL
+  normal maps from [Concrete Floor Worn 001](https://polyhaven.com/a/concrete_floor_worn_001)
+  (CC0-1.0).
+
+## Porch and cargo art pass
+
+- **Kenney Interface Sounds** — pickup switch and delivery confirmation
+  ([source](https://kenney.nl/assets/interface-sounds), CC0-1.0).
+- **Kenney Nature Kit** — `tree_oak.glb` (CC0-1.0).
+- **Poly Haven** — 1K albedo and OpenGL normal maps for
+  [Roof Tiles](https://polyhaven.com/a/roof_tiles),
+  [Plastered Wall](https://polyhaven.com/a/plastered_wall),
+  [Red Brick](https://polyhaven.com/a/red_brick),
+  [Weathered Planks](https://polyhaven.com/a/weathered_planks), and
+  [Asphalt Track](https://polyhaven.com/a/asphalt_track) (CC0-1.0).
+
+## Facade, loading and sound polish
+
+- **Kenney Furniture Kit** — design lounge sofa, books and radio
+  ([source](https://kenney.nl/assets/furniture-kit), CC0-1.0).
+- **Kenney Impact Sounds** — concrete, grass and wood footsteps and metal impact
+  ([source](https://kenney.nl/assets/impact-sounds), CC0-1.0).
+- **Poly Haven** — 1K albedo and OpenGL normal maps for
+  [Concrete Pavers](https://polyhaven.com/a/concrete_pavers) and
+  [Rough Linen](https://polyhaven.com/a/rough_linen) (CC0-1.0).
+
+## Surface materials
+
+[Leafy Grass](https://polyhaven.com/a/leafy_grass),
+[Tree Bark 03](https://polyhaven.com/a/tree_bark_03),
+[Plywood](https://polyhaven.com/a/plywood), and
+[Metal Plate](https://polyhaven.com/a/metal_plate) are from Poly Haven
+(CC0-1.0). The house walls, roof tiles, bricks, pavers and wood floors use the
+2K variants of the earlier diffuse and OpenGL normal maps.
+
+Cargo scrape uses an excerpt of harrietniamh’s
+[Wooden Chair Move](https://freesound.org/people/harrietniamh/sounds/219677/)
+preview from Freesound (CC0-1.0).
+
+## Quaternius worker character
+
+`Worker_Male.glb` packages the Quaternius worker from Ultimate Animated
+Character Pack (Nov 2019), CC0-1.0. Native animations and geometry are unmodified.
+License and SHA-256 provenance accompany the selected shared asset pack in
+`addons/game_factory/assets/quaternius/characters/ultimate/`.
+
+## Shared environment models
+
+Kenney, CC0 1.0 Universal. Exact upstream files and SHA-256 values are in
+the shared asset library under each kit's `provenance.json`.
+
+- [Furniture Kit](https://kenney.nl/assets/furniture-kit) — rectangle rug and closed bookcase.
+- [City Kit (Roads)](https://kenney.nl/assets/city-kit-roads) — road tiles, crossing and streetlight.
+
+## Sky3D shared pack
+
+[Sky3D v2.1.0](https://github.com/TokisanGames/Sky3D/releases/tag/v2.1.0)
+by Cory Petkovsek / Tokisan Games, J. Cuellar and contributors is MIT licensed.
+The MIT notice and shader notices ship in `addons/game_factory/assets/sky3d/`.
+MoonMap.png by GPoSM is MIT licensed. Milkyway.jpg and the modified StarField.jpg
+are [The Milky Way panorama](https://www.eso.org/public/images/eso0932a/)
+by ESO/S. Brunier, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/),
+used in original and modified forms. See the bundled `ThirdParty.md` and notices.
+Archive and file SHA-256 provenance is recorded in the shared pack.
+
+Traffic uses the sedan, van, tractor and cones from
+[Kenney Car Kit](https://kenney.nl/assets/car-kit) under CC0-1.0.
+Engine and horn sounds come from the
+[Godot Truck Town demo](https://github.com/godotengine/godot-demo-projects/tree/6ad6167e0577fe3622c18546138f456b107ce93c/3d/truck_town/vehicles)
+under the MIT license. Both notices and provenance records ship with the
+synchronized assets.
+
+Terrible Movers also includes Casual Male, Casual Female, Chef Male and Cowboy
+Female from the same Quaternius Ultimate Animated Character Pack (CC0-1.0).
+The original rigs, materials and animation buffers are retained in the GLBs.
+
+- **frisko28i / Freesound** — Dog whistle ([source](https://freesound.org/people/frisko28i/sounds/417392/), CC0-1.0).
+- **Sadiquecat / Freesound** — [Dog bark 1](https://freesound.org/people/Sadiquecat/sounds/850822/), [Dog bark 2](https://freesound.org/people/Sadiquecat/sounds/850823/) and [Pearl Meow](https://freesound.org/people/Sadiquecat/sounds/814893/), CC0-1.0.
+- **Jofae / Freesound** — [Cat Call (Meow)](https://freesound.org/people/Jofae/sounds/362953/), CC0-1.0.
+  The four voice clips are normalized mono WAVs; full source provenance ships with the shared packs.
+
+- **Quaternius — Cube World Kit** — animated cat, CC0-1.0
+  ([source](https://quaternius.com/packs/cubeworldkit.html),
+  [pinned glTF mirror](https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Cube%20World%20-%20Aug%202023/Animals/glTF/Cat.gltf)).
