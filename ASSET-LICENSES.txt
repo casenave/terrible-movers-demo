@@ -118,3 +118,9 @@ The original rigs, materials and animation buffers are retained in the GLBs.
 - **Quaternius — Cube World Kit** — animated cat, CC0-1.0
   ([source](https://quaternius.com/packs/cubeworldkit.html),
   [pinned glTF mirror](https://raw.githubusercontent.com/agentkaerf/FreeModels/db3df04d1e4714298a09510b26fb6de6645138a2/Cube%20World%20-%20Aug%202023/Animals/glTF/Cat.gltf)).
+
+- **Quaternius — Animal Pack Vol. 2 (current cat model)**, CC0-1.0
+  ([source](https://opengameart.org/content/animated-animales-low-poly)). The pinned GLB
+  source and checksum are recorded in `assets/provenance/quaternius-cat-vol2.json`.
+  The preceding Cube World Kit cat is retired; its original provenance is
+  retained under `archives/games/terrible_movers/assets/provenance/`.
